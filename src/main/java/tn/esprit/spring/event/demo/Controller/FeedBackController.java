@@ -15,7 +15,7 @@ import tn.esprit.spring.event.demo.Service.FeedBackService;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/feedbacks")
+@RequestMapping("/api/feedback")
 @RequiredArgsConstructor
 @CrossOrigin("*")
 public class FeedBackController {

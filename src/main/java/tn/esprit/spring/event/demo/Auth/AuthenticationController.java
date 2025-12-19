@@ -21,7 +21,7 @@ import java.util.Optional;
 @CrossOrigin(origins = "*", allowedHeaders = "*")
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/api/v1/auth")
+@RequestMapping("/apii/auth")
 public class AuthenticationController {
 
     private final AuthenticationService authService ;

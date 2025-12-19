@@ -24,7 +24,7 @@ import tn.esprit.spring.event.demo.Repository.UserRepository;
 import tn.esprit.spring.event.demo.Service.FeedBackService;
 
 @RestController
-@RequestMapping("/api/v1/events")
+@RequestMapping("/api/events")
 @CrossOrigin(origins = "http://localhost:4200")
 public class EventController {
 
@@ -60,7 +60,7 @@ public class EventController {
     public ResponseEntity<?> create(@Valid @RequestBody Event event) {
         try {
             Event saved = service.create(event);
-            return ResponseEntity.created(URI.create("/api/v1/events/" + saved.getId())).body(saved);
+            return ResponseEntity.created(URI.create("/api/events/" + saved.getId())).body(saved);
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.status(500).body(e.getMessage());

@@ -39,9 +39,9 @@ public class SecurityConfiguration {
 
                 // Authorization rules
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/v1/auth/**", "/Reset-Password-Request", "/resetPassword", "/register", "/authenticate")
+                        .requestMatchers("/apii/auth/**", "/Reset-Password-Request", "/resetPassword", "/register", "/authenticate")
                         .permitAll()
-                        .requestMatchers("/api/v1/**")
+                        .requestMatchers("/api/**")
                         .hasAnyRole(ADMIN.name(), CLIENT.name())
                         .anyRequest()
                         .authenticated()
@@ -60,7 +60,7 @@ public class SecurityConfiguration {
 
                 // Logout configuration
                 .logout(log -> log
-                        .logoutUrl("/api/v1/auth/logout")
+                        .logoutUrl("/apii/auth/logout")
                         .addLogoutHandler(logoutHandler)
                         .logoutSuccessHandler((request, response, authentication) -> {
                             SecurityContextHolder.clearContext();
